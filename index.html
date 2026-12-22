@@ -1,1 +1,558 @@
-Hello World
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Forhad Hossain · Data Engineer</title>
+<meta name="description" content="Data Engineer and PhD candidate at the L3S Research Center, Hannover. Stream processing, Kafka, Kubernetes, Python and C++. MSc TUM, ex-Samsung, ex-Rohde &amp; Schwarz.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://mforhad.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Md Forhad Hossain · Data Engineer">
+<meta property="og:description" content="Data Engineer and PhD candidate at the L3S Research Center, Hannover. Stream processing, Kafka, Kubernetes, Python and C++. MSc TUM, ex-Samsung, ex-Rohde &amp; Schwarz.">
+<meta property="og:url" content="https://mforhad.github.io/">
+<meta property="og:image" content="https://mforhad.github.io/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231a2940%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EFH%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>:root{--accent:#2c6db3;--navy:#1a2940;}
+/* Portfolio site (public/site/index.html). Same colours as the CV: --navy and --accent come from cv.json.
+   System fonts only: no external requests, nothing to consent to. */
+
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --ink: #132034;
+  --text: #34425a;
+  --muted: #66758c;
+  --line: #e1e7ef;
+  --chip-bg: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --chip-text: color-mix(in srgb, var(--accent) 80%, #000);
+  --link: var(--accent);
+  --shadow: 0 1px 2px rgba(15, 30, 55, 0.05), 0 6px 20px rgba(15, 30, 55, 0.06);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1420;
+    --surface: #131e2e;
+    --ink: #e9eef6;
+    --text: #c3cedc;
+    --muted: #8b9bb1;
+    --line: #233349;
+    --chip-bg: color-mix(in srgb, var(--accent) 22%, var(--surface));
+    --chip-text: color-mix(in srgb, var(--accent) 35%, #fff);
+    --link: color-mix(in srgb, var(--accent) 55%, #fff);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+strong { color: var(--ink); font-weight: 600; }
+.muted { color: var(--muted); }
+.icon { width: 1.05em; height: 1.05em; flex: none; }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+.wrap.narrow { max-width: 780px; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 20; }
+.skip:focus { left: 8px; }
+
+/* ---------------------------------------------------------------- nav */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.nav nav { display: flex; gap: 22px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav nav::-webkit-scrollbar { display: none; }
+.nav nav a { color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.nav nav a:hover { color: var(--ink); text-decoration: none; }
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+.btn.ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn.ghost:hover { border-color: var(--accent); }
+.btn.small { padding: 7px 14px; font-size: 14.5px; }
+
+/* ---------------------------------------------------------------- hero */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #dfe7f2;
+  background:
+    radial-gradient(900px 400px at 85% -10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--navy), color-mix(in srgb, var(--navy) 80%, #000));
+}
+.hero-inner { display: flex; align-items: center; gap: 48px; padding: 72px 24px 76px; }
+.avatar {
+  width: 210px;
+  height: 210px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: #fff;
+  border: 5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: #a9bad0; }
+.hero h1 { margin-top: 6px; font-size: clamp(36px, 5.2vw, 54px); font-weight: 700; letter-spacing: -0.015em; color: #fff; }
+.role { margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 45%, #fff); }
+.tagline { margin-top: 4px; font-size: 17px; color: #b9c7d8; }
+.dot { margin: 0 8px; opacity: 0.6; }
+.now {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin-top: 18px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+}
+.now strong { color: #fff; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: pulse 2.4s infinite; margin-right: 4px; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cta.center { justify-content: center; }
+.hero .btn.ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+.hero .btn.ghost:hover { border-color: rgba(255, 255, 255, 0.55); }
+
+/* ---------------------------------------------------------------- sections */
+
+.section { padding: 76px 0; }
+.section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 28px; }
+.section h2::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
+.lead { font-size: 19.5px; line-height: 1.65; color: var(--text); }
+
+/* ---------------------------------------------------------------- cards */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.section.alt .card { background: var(--bg); box-shadow: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.project { display: flex; flex-direction: column; gap: 10px; transition: transform 0.15s ease, border-color 0.15s ease; }
+.project:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.project h3 { font-size: 20px; }
+.project p { font-size: 16px; }
+.card-meta { font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.project .chips { margin-top: auto; padding-top: 6px; }
+.card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.chip { padding: 3px 10px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-text); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.chips.small .chip { font-size: 13px; padding: 2px 9px; }
+
+ul.ticks, ul.dash { margin: 0; padding: 0; list-style: none; }
+ul.ticks li, ul.dash li { position: relative; padding-left: 20px; margin: 4px 0; font-size: 16px; }
+ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+ul.dash li::before { content: "–"; position: absolute; left: 3px; color: var(--accent); font-weight: 700; }
+ul.dash ul.dash { margin-top: 2px; }
+
+/* ---------------------------------------------------------------- timeline */
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 2px solid var(--line); margin-left: 8px; }
+.tl-item { position: relative; margin-bottom: 22px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+}
+.section.alt .tl-item::before { background: var(--bg); }
+.tl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.tl-head h3 { font-size: 20px; }
+.org { margin-top: 2px; font-weight: 600; color: var(--link); }
+.when {
+  flex: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.kicker { margin: 14px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.job-projects { display: grid; gap: 14px; margin-top: 6px; }
+.job-project > p { font-size: 16px; }
+.job-project .chips { margin-top: 8px; }
+
+/* ---------------------------------------------------------------- skills */
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px 28px; }
+.skill-group h3 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.lang-title { margin: 36px 0 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.langs { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.langs li { display: flex; flex-direction: column; padding: 12px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); min-width: 180px; }
+.langs span { color: var(--muted); font-size: 15px; }
+
+/* ---------------------------------------------------------------- contact + footer */
+
+.contact { text-align: center; background: var(--surface); border-top: 1px solid var(--line); }
+.contact h2::after { margin-left: auto; margin-right: auto; }
+.contact .lead { margin-bottom: 6px; }
+
+.footer { padding: 28px 0 36px; font-size: 14.5px; color: var(--muted); text-align: center; }
+
+/* ---------------------------------------------------------------- small screens */
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .nav nav { display: none; }
+  .nav-inner { justify-content: space-between; }
+  .hero-inner { flex-direction: column; text-align: center; gap: 26px; padding: 48px 20px 56px; }
+  .avatar { width: 160px; height: 160px; }
+  .cta { justify-content: center; }
+  .now { justify-content: center; }
+  .section { padding: 56px 0; }
+  .section h2 { font-size: 26px; }
+  .lead { font-size: 18px; }
+  .wrap { padding: 0 18px; }
+  .card { padding: 20px; }
+  .timeline { padding-left: 18px; margin-left: 4px; }
+  .tl-item::before { left: -26px; }
+  .tl-head { flex-direction: column; gap: 8px; }
+  .grid, .skills { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .nav, .cta, .skip { display: none; }
+  .hero { background: none; color: #000; }
+  .hero h1, .tagline, .eyebrow, .now strong { color: #000; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Md Forhad Hossain","jobTitle":"Data Engineer","url":"https://mforhad.github.io","image":"https://mforhad.github.io/photo.jpg","email":"mailto:forhadibadu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hannover","addressCountry":"DE"},"worksFor":[{"@type":"Organization","name":"L3S Research Center"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Technical University of Munich (TUM)"},{"@type":"CollegeOrUniversity","name":"Khulna University of Engineering and Technology (KUET)"}],"sameAs":["https://linkedin.com/in/forhadse","https://github.com/mforhad"],"knowsAbout":["SQL","ETL/ELT","Apache Kafka","MQTT","Apache Flink","Apache Camel","Stream Processing","Stream Fusion","Databricks","Snowflake","Data Lakes","PostgreSQL","MySQL","MongoDB","Redis","GraphQL","Google Cloud","Docker","Kubernetes","AWS"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Md Forhad Hossain</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary small" href="CV_Md_Forhad_Hossain.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>CV</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <img class="avatar" src="photo.jpg" alt="Portrait of Md Forhad Hossain" width="240" height="268">
+    <div class="hero-text">
+      <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Hannover, Germany</span></p>
+      <h1>Md Forhad Hossain</h1>
+      <p class="role">Data Engineer</p>
+      <p class="tagline">MSc in Data Engineering and Analytics (TUM)<span class="dot">·</span>Ex-Samsung, Ex-Rohde &amp; Schwarz</p>
+      <p class="now"><span class="pulse" aria-hidden="true"></span>Currently <strong>Research Assistant &amp; PhD Candidate</strong> at L3S Research Center</p>
+      <div class="cta">
+        <a class="btn primary" href="CV_Md_Forhad_Hossain.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>Download CV</span></a>
+        <a class="btn ghost" href="mailto:forhadibadu@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>Email</span></a><a class="btn ghost" href="https://linkedin.com/in/forhadse" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a><a class="btn ghost" href="https://github.com/mforhad" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap narrow">
+    <h2>About</h2>
+    <p class="lead">MSc in Data Engineering and Analytics (TUM) with 10+ years of professional experience in Software Development, Data Engineering, Testing, and Team Leading, focused on building robust data pipelines and scalable ML solutions. Actively seeking a full-time role in Data Engineering or ML Engineering.</p>
+  </div>
+</section>
+
+<section id="projects" class="section alt">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <div class="grid">
+<article class="card project">
+  <p class="card-meta">L3S Research Center · 2025–now</p>
+  <h3>Data Stream Processing Framework</h3>
+  
+  <ul class="ticks"><li>Implemented ETL MVPs using Kafka, NiFi, Camel and Flink.</li><li>Designed the architecture of the complete data stream processing framework.</li><li>Implemented the framework with Kafka as the messaging backbone.</li><li>Submitted a research paper to the ACM Middleware 2026 Conference.</li></ul>
+  <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Kafka</li><li class="chip">NiFi</li><li class="chip">Flink</li><li class="chip">Camel</li><li class="chip">Grafana</li><li class="chip">Prometheus</li></ul>
+  
+</article>
+<article class="card project">
+  <p class="card-meta">The Modesty Argument UG · 2025</p>
+  <h3>Automated Meeting Summary</h3>
+  <p>A Python-based web application that can record, transcribe and summarize a meeting.</p>
+  <ul class="ticks"><li>Quickly developed a proof of concept.</li><li>Designed a system architecture compatible with mobile, desktop and web applications.</li></ul>
+  <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">OpenAI</li><li class="chip">Whisper</li><li class="chip">Cohere</li></ul>
+  
+</article>
+<article class="card project">
+  <p class="card-meta">Independent project · 2025</p>
+  <h3>Data Monitoring System</h3>
+  <p>A web application that detects data inconsistencies and monitors model health.</p>
+  <ul class="ticks"><li>Designed and implemented the data pipelines.</li><li>Developed the web application with Django and Grafana dashboards.</li><li>Set up <strong>CI/CD</strong> pipelines for automated testing and deployment.</li></ul>
+  <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Docker</li><li class="chip">Django</li><li class="chip">Grafana</li></ul>
+  
+</article>
+<article class="card project">
+  <p class="card-meta">Independent project · 2025</p>
+  <h3>SeniorFed</h3>
+  <p>Extended my master&#39;s thesis into a federated learning system for sleep-apnea detection, adapted for decentralized training.</p>
+  
+  <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">Docker</li></ul>
+  
+</article>
+<article class="card project">
+  <p class="card-meta">Rohde &amp; Schwarz GmbH &amp; Co. KG · 2020–2024</p>
+  <h3>Test Framework</h3>
+  <p>A Python-based GUI test framework.</p>
+  <ul class="ticks"><li>Redesigned and refactored the test framework.</li><li>Adapted and implemented test cases.</li><li>Migrated the project to a GitLab repository.</li></ul>
+  <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Git</li><li class="chip">C++</li><li class="chip">Jenkins</li></ul>
+  
+</article>
+<article class="card project">
+  <p class="card-meta">Samsung R&amp;D Institute Bangladesh · 2013–2020</p>
+  <h3>Heartwise</h3>
+  <p>A heart monitoring system for the Tizen Smart Watch.</p>
+  <ul class="ticks"><li>Designed the architecture and implemented core features.</li><li>Designed and implemented a BLE data transfer technique for large files.</li></ul>
+  <ul class="chips" aria-label="Technologies"><li class="chip">C</li><li class="chip">C++</li><li class="chip">SQLite</li></ul>
+  
+</article></div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Research Assistant &amp; PhD Candidate</h3>
+        <p class="org">L3S Research Center<span class="dot">·</span><span class="muted">Hannover</span></p>
+      </div>
+      <p class="when">Oct 2025 – Present</p>
+    </header>
+    
+    
+    <div class="job-projects"><div class="job-project"><p><strong>Data Stream Processing Framework</strong></p><ul class="dash"><li>Implemented ETL MVPs using Kafka, NiFi, Camel and Flink.</li><li>Designed the architecture of the complete data stream processing framework.</li><li>Implemented the framework with Kafka as the messaging backbone.</li><li>Submitted a research paper to the ACM Middleware 2026 Conference.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Kafka</li><li class="chip">NiFi</li><li class="chip">Flink</li><li class="chip">Camel</li><li class="chip">Grafana</li><li class="chip">Prometheus</li></ul></div></div>
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Senior Data Scientist and AI Engineer</h3>
+        <p class="org">The Modesty Argument UG<span class="dot">·</span><span class="muted">Munich</span></p>
+      </div>
+      <p class="when">Jul 2025 – Sep 2025</p>
+    </header>
+    
+    
+    <div class="job-projects"><div class="job-project"><p><strong>Automated Meeting Summary</strong> — A Python-based web application that can record, transcribe and summarize a meeting.</p><ul class="dash"><li>Quickly developed a proof of concept.</li><li>Designed a system architecture compatible with mobile, desktop and web applications.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">OpenAI</li><li class="chip">Whisper</li><li class="chip">Cohere</li></ul></div></div>
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Independent Data Engineering Projects</h3>
+        <p class="org">Self-directed, after completing the MSc<span class="dot">·</span><span class="muted">Munich</span></p>
+      </div>
+      <p class="when">Jan 2025 – Jun 2025</p>
+    </header>
+    
+    
+    <div class="job-projects"><div class="job-project"><p><strong>Data Monitoring System</strong> — A web application that detects data inconsistencies and monitors model health.</p><ul class="dash"><li>Designed and implemented the data pipelines.</li><li>Developed the web application with Django and Grafana dashboards.</li><li>Set up <strong>CI/CD</strong> pipelines for automated testing and deployment.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Docker</li><li class="chip">Django</li><li class="chip">Grafana</li></ul></div><div class="job-project"><p><strong>SeniorFed</strong> — Extended my master&#39;s thesis into a federated learning system for sleep-apnea detection, adapted for decentralized training.</p><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">Docker</li></ul></div></div>
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Working Student (20 hr/week)</h3>
+        <p class="org">Rohde &amp; Schwarz GmbH &amp; Co. KG<span class="dot">·</span><span class="muted">Munich</span></p>
+      </div>
+      <p class="when">Dec 2020 – Dec 2024</p>
+    </header>
+    
+    <p class="kicker">Achievements</p><ul class="ticks"><li>Reduced test case run-time by approximately 30%.</li></ul>
+    <p class="kicker">Projects</p><div class="job-projects"><div class="job-project"><p><strong>Test Framework</strong> — A Python-based GUI test framework.</p><ul class="dash"><li>Redesigned and refactored the test framework.</li><li>Adapted and implemented test cases.</li><li>Migrated the project to a GitLab repository.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Git</li><li class="chip">C++</li><li class="chip">Jenkins</li></ul></div><div class="job-project"><p><strong>Sphinx Documentation</strong> — A tool for creating automatic documentation.</p><ul class="dash"><li>Developed the tool from scratch.</li><li>Integrated it with a GitLab repository for automatic documentation.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Bash</li><li class="chip">Sphinx</li></ul></div><div class="job-project"><p><strong>Web GUI Framework</strong> — Python-based GUI test framework.</p><ul class="dash"><li>Designed the architecture and implemented key features.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Playwright</li><li class="chip">Docker</li></ul></div></div>
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Senior Software Engineer</h3>
+        <p class="org">Samsung R&amp;D Institute Bangladesh<span class="dot">·</span><span class="muted">Dhaka</span></p>
+      </div>
+      <p class="when">Nov 2013 – Sep 2020</p>
+    </header>
+    
+    <p class="kicker">Achievements</p><ul class="ticks"><li>Received the Best Employee of the Month award twice.</li><li>Recognized as a member of the Best Team of the Year twice.</li></ul>
+    <p class="kicker">Projects</p><div class="job-projects"><div class="job-project"><p><strong>Heartwise</strong> — A heart monitoring system for the Tizen Smart Watch.</p><ul class="dash"><li>Designed the architecture and implemented core features.</li><li>Designed and implemented a BLE data transfer technique for large files.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">C</li><li class="chip">C++</li><li class="chip">SQLite</li></ul></div><div class="job-project"><p><strong>Clock App</strong> — The default Samsung Clock app of Tizen devices.</p><ul class="dash"><li>Developed features and fixed bugs.</li><li>Adapted DST on the Clock, Alarm, and World Clock widget.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">C</li><li class="chip">C++</li><li class="chip">SQLite</li></ul></div><div class="job-project"><p><strong>Calculator App</strong> — The Calculator of Tizen Smart Watch and Smart Phone.</p><ul class="dash"><li>Developed features and fixed bugs.</li><li>Handled decimal points for different countries.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">C</li><li class="chip">C++</li></ul></div></div>
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Software Engineer</h3>
+        <p class="org">Apsis Solutions Limited<span class="dot">·</span><span class="muted">Dhaka, Bangladesh</span></p>
+      </div>
+      <p class="when">Jul 2012 – Nov 2013</p>
+    </header>
+    
+    
+    <div class="job-projects"><div class="job-project"><p><strong>ECM</strong> — A corporate loan approval process for the City Bank.</p><ul class="dash"><li>Gathered and analyzed client requirements.</li><li>Implemented loan approval process, dashboard, reporting, and loan disbursement process.</li></ul><ul class="chips small" aria-label="Technologies"><li class="chip">SharePoint</li><li class="chip">JavaScript</li><li class="chip">jQuery</li></ul></div></div>
+    
+  </div>
+</li></ol>
+  </div>
+</section>
+
+<section id="education" class="section alt">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ol class="timeline">
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>Doctoral Candidate (Dr. rer. nat.), Computer Science</h3>
+        <p class="org">Leibniz University Hannover, L3S Research Center<span class="dot">·</span><span class="muted">Hannover</span></p>
+      </div>
+      <p class="when">Oct 2025 – Present</p>
+    </header>
+    <ul class="dash"><li><strong>Thesis (working title):</strong> <em>Scalable Semantic Stream Integration for Cloud-Edge Systems: Architectural Patterns and Performance Benchmarking</em>.</li><li><strong>Focus:</strong> cloud-edge stream integration architectures, late and out-of-order events, latency/throughput trade-offs, reproducible benchmarking.</li></ul>
+    
+    
+    
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>MSc in Data Engineering and Analytics</h3>
+        <p class="org">Technical University of Munich (TUM)<span class="dot">·</span><span class="muted">Munich</span></p>
+      </div>
+      <p class="when">2020 – 2025</p>
+    </header>
+    
+    
+    
+    <p class="kicker">Master&#39;s Thesis <span class="muted">(Docker, Kubernetes, Bash, MongoDB, AWS, Google Cloud)</span></p><ul class="dash"><li><strong>Title:</strong> Dynamic Leader-based Federated Learning for Senior Homecare.</li><li><strong>Summary:</strong> Proposed a Federated Learning framework with multiple algorithms to optimize carbon, energy, training time, and model performance.</li></ul><p class="kicker">Relevant projects and research</p><ul class="dash"><li>Distributed Data Mining Lab (Big Data, Scala, Java, Python, Ansible).</li><li>Guided research on recommendation explanation (Python, Django, Docker).</li><li>Automated forecasting from snow parameters (PyTorch, TensorFlow, Python, Data Pipeline).</li></ul><p class="kicker">Relevant coursework</p><ul class="dash"><li>Data Engineering, Cloud Computing, and Distributed Systems</li><li>Data Analysis, Deep Learning, Applied Statistics, and Data Analysis and Visualization</li><li>Network Security, and C++ Programming (C++20)</li></ul>
+  </div>
+</li>
+<li class="tl-item">
+  <div class="card">
+    <header class="tl-head">
+      <div>
+        <h3>BSc in Computer Science and Engineering</h3>
+        <p class="org">Khulna University of Engineering and Technology (KUET)<span class="dot">·</span><span class="muted">Bangladesh</span></p>
+      </div>
+      <p class="when">2008 – 2012</p>
+    </header>
+    <ul class="dash"><li>Focused on OOP, algorithms, data structures, and database systems.</li><li>List of relevant courses:<ul class="dash"><li>Object Oriented Programming, Data Structures, and Algorithm Analysis and Design.</li><li>Numerical Methods, Theory of Computation, and Database System.</li><li>Compiler Design, Operating System, and Computer Architecture and Organization.</li></ul></li></ul>
+    
+    
+    
+  </div>
+</li></ol>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills"><div class="skill-group"><h3>Data Engineering</h3><ul class="chips"><li class="chip">SQL</li><li class="chip">ETL/ELT</li><li class="chip">Apache Kafka</li><li class="chip">MQTT</li><li class="chip">Apache Flink</li><li class="chip">Apache Camel</li><li class="chip">Stream Processing</li><li class="chip">Stream Fusion</li><li class="chip">Databricks</li><li class="chip">Snowflake</li><li class="chip">Data Lakes</li></ul></div><div class="skill-group"><h3>Database</h3><ul class="chips"><li class="chip">PostgreSQL</li><li class="chip">MySQL</li><li class="chip">MongoDB</li><li class="chip">Redis</li><li class="chip">GraphQL</li></ul></div><div class="skill-group"><h3>Cloud &amp; Infra</h3><ul class="chips"><li class="chip">Google Cloud</li><li class="chip">Docker</li><li class="chip">Kubernetes</li><li class="chip">AWS</li><li class="chip">Terraform</li><li class="chip">Helm</li></ul></div><div class="skill-group"><h3>Programming</h3><ul class="chips"><li class="chip">Python</li><li class="chip">C++</li><li class="chip">Bash</li><li class="chip">C</li><li class="chip">Java</li><li class="chip">Scala</li></ul></div><div class="skill-group"><h3>DevOps</h3><ul class="chips"><li class="chip">Git</li><li class="chip">GitHub</li><li class="chip">GitLab</li><li class="chip">Bitbucket</li><li class="chip">Jenkins</li><li class="chip">CI/CD</li></ul></div><div class="skill-group"><h3>ML</h3><ul class="chips"><li class="chip">PyTorch</li><li class="chip">TensorFlow</li><li class="chip">Federated Learning</li></ul></div><div class="skill-group"><h3>Frameworks</h3><ul class="chips"><li class="chip">Django</li><li class="chip">Flask</li><li class="chip">FastAPI</li><li class="chip">Squish</li><li class="chip">Playwright</li></ul></div></div>
+    <h3 class="lang-title">Languages</h3><ul class="langs"><li><strong>English</strong><span>Business Professional</span></li><li><strong>German</strong><span>B1</span></li></ul>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="wrap narrow">
+    <h2>Get in touch</h2>
+    <p class="lead">Open to Data Engineering and ML Engineering roles. The quickest way to reach me is by email.</p>
+    <div class="cta center">
+      <a class="btn primary" href="CV_Md_Forhad_Hossain.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>Download CV (PDF)</span></a>
+      <a class="btn ghost" href="mailto:forhadibadu@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>Email</span></a><a class="btn ghost" href="https://linkedin.com/in/forhadse" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a><a class="btn ghost" href="https://github.com/mforhad" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">© 2026 Md Forhad Hossain · Updated December 2026</div>
+</footer>
+</body>
+</html>
